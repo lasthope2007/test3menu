@@ -21,8 +21,8 @@ const publicDir = path.join(root, 'public', 'images')
 
 const manifestPath = path.join(seedDir, 'manifest.json')
 if (!fs.existsSync(manifestPath)) {
-  console.error('[media] src/media-seed/manifest.json not found')
-  process.exit(1)
+  console.log('[media] no seed manifest found; skipping optional seed decoding')
+  process.exit(0)
 }
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
 
