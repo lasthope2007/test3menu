@@ -1,0 +1,21 @@
+{
+  "name": "bite-district-menu",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "BITE DISTRICT - Premium Persian street-food digital menu (static site, Vite + Pages CMS)",
+  "scripts": {
+    "media": "node scripts/decode-media.mjs && node scripts/fetch-media.mjs",
+    "dev": "npm run media && vite",
+    "build": "npm run media && vite build",
+    "preview": "npm run media && vite preview"
+  },
+  "dependencies": {
+    "@fontsource/archivo-black": "^5.2.5",
+    "@fontsource/lalezar": "^5.2.5",
+    "@fontsource/vazirmatn": "^5.2.5"
+  },
+  "devDependencies": {
+    "vite": "^5.4.21"
+  }
+}

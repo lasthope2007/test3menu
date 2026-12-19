@@ -1,0 +1,211 @@
+# Pages CMS configuration
+# Docs: https://pagescms.org/docs/
+# Connect this repository at https://pagescms.org (sign in with GitHub,
+# open this repo, and the CMS reads this file automatically).
+
+media:
+  input: public/images
+  output: /images
+
+content:
+  # ----------------------------------------------------------
+  # Restaurant settings
+  # ----------------------------------------------------------
+  - name: settings
+    label: تنظیمات رستوران
+    description: نام برند، اطلاعات تماس، ساعت کاری و بنر تبلیغاتی
+    type: file
+    path: content/settings.json
+    fields:
+      - name: name
+        label: نام رستوران (فارسی)
+        type: string
+        required: true
+      - name: nameEn
+        label: نام لاتین برند (لوگوی متنی)
+        type: string
+      - name: logo
+        label: لوگو (اختیاری - جایگزین لوگوی متنی می‌شود)
+        type: image
+      - name: heroHeadline
+        label: تیتر بزرگ صفحه اصلی
+        type: string
+        required: true
+      - name: heroBadge
+        label: برچسب استیکر هیرو
+        type: string
+      - name: heroCta
+        label: دکمه اصلی هیرو
+        type: string
+      - name: heroSecondaryCta
+        label: دکمه دوم هیرو
+        type: string
+      - name: tagline
+        label: شعار برند
+        type: string
+        required: true
+      - name: description
+        label: معرفی کوتاه
+        type: text
+      - name: address
+        label: آدرس
+        type: text
+      - name: phone
+        label: تلفن (برای لینک تماس)
+        type: string
+      - name: phoneDisplay
+        label: تلفن (نمایش روی صفحه)
+        type: string
+      - name: instagram
+        label: اینستاگرام (بدون @)
+        type: string
+      - name: mapUrl
+        label: لینک نقشه
+        type: string
+      - name: hours
+        label: ساعت کاری
+        type: object
+        fields:
+          - name: open
+            label: ساعت شروع (مثلا 11:00)
+            type: string
+          - name: close
+            label: ساعت پایان (مثلا 23:00)
+            type: string
+          - name: display
+            label: متن نمایشی ساعت کاری
+            type: string
+      - name: promo
+        label: بنر تبلیغاتی
+        type: object
+        fields:
+          - name: enabled
+            label: نمایش بنر
+            type: boolean
+            default: true
+          - name: kicker
+            label: برچسب کوچک
+            type: string
+          - name: text
+            label: متن اصلی بنر
+            type: string
+          - name: subtext
+            label: توضیح بنر
+            type: text
+          - name: cta
+            label: متن دکمه
+            type: string
+      - name: statusOpen
+        label: متن وضعیت «باز»
+        type: string
+      - name: statusClosed
+        label: متن وضعیت «بسته»
+        type: string
+
+  # ----------------------------------------------------------
+  # Categories
+  # ----------------------------------------------------------
+  - name: categories
+    label: دسته‌بندی‌ها
+    description: ترتیب لیست، ترتیب نمایش در منو است
+    type: file
+    path: content/categories.json
+    fields:
+      - name: categories
+        label: دسته‌بندی‌ها
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{title}'
+        fields:
+          - name: id
+            label: شناسه (انگلیسی، یکتا)
+            type: string
+            required: true
+            pattern: '^[a-z0-9-]+$'
+          - name: title
+            label: عنوان فارسی
+            type: string
+            required: true
+
+  # ----------------------------------------------------------
+  # Products
+  # ----------------------------------------------------------
+  - name: products
+    label: محصولات
+    description: افزودن، ویرایش، حذف و ترتیب نمایش محصولات
+    type: file
+    path: content/products.json
+    fields:
+      - name: products
+        label: لیست محصولات
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{name} — {price} تومان'
+        fields:
+          - name: id
+            label: شناسه (انگلیسی، یکتا)
+            type: string
+            required: true
+            pattern: '^[a-z0-9-]+$'
+          - name: name
+            label: نام محصول
+            type: string
+            required: true
+          - name: description
+            label: توضیحات
+            type: text
+          - name: price
+            label: قیمت (تومان)
+            type: number
+            required: true
+          - name: image
+            label: تصویر محصول
+            type: image
+          - name: category
+            label: دسته
+            type: select
+            required: true
+            options:
+              values:
+                - burgers
+                - sandwiches
+                - hotdogs
+                - fries
+                - fried
+                - pizza
+                - appetizers
+                - drinks
+                - sauces
+          - name: available
+            label: موجود است؟
+            type: boolean
+            default: true
+          - name: discount
+            label: درصد تخفیف (۰ تا ۹۰)
+            type: number
+          - name: badge
+            label: برچسب (مثلا پرفروش، تند!)
+            type: string
+          - name: featured
+            label: نمایش در «پیشنهاد ویژه»
+            type: boolean
+            default: false
+          - name: prepTime
+            label: زمان آماده‌سازی (دقیقه)
+            type: number
+          - name: ingredients
+            label: مواد تشکیل‌دهنده
+            type: string
+            list: true
+          - name: tags
+            label: برچسب‌های ویژگی (مثل تند، حجیم)
+            type: string
+            list: true
+          - name: order
+            label: ترتیب نمایش در دسته
+            type: number
+            default: 0
