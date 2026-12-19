@@ -1,0 +1,13 @@
+{
+  "categories": [
+    { "id": "burgers", "title": "برگر" },
+    { "id": "sandwiches", "title": "ساندویچ" },
+    { "id": "hotdogs", "title": "هات‌داگ" },
+    { "id": "fries", "title": "سیب‌زمینی" },
+    { "id": "fried", "title": "سوخاری" },
+    { "id": "pizza", "title": "پیتزا" },
+    { "id": "appetizers", "title": "پیش‌غذا" },
+    { "id": "drinks", "title": "نوشیدنی" },
+    { "id": "sauces", "title": "سس‌ها" }
+  ]
+}

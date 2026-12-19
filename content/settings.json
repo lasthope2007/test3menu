@@ -1,0 +1,30 @@
+{
+  "name": "بایت دیستریکت",
+  "nameEn": "BITE DISTRICT",
+  "logo": "",
+  "tagline": "طعم خیابان، کیفیتی که انتظارش رو نداری.",
+  "heroHeadline": "گرسنگی رو جدی بگیر!",
+  "heroCta": "مشاهده منو",
+  "heroSecondaryCta": "پیشنهادهای ویژه",
+  "heroBadge": "داغ داغ از فر!",
+  "description": "برگر و غذای خیابونی با گوشت تازه‌ی روز، نان بریوش دست‌ساز و سس‌های خونگی؛ همه‌چیز داغ داغ، همین وسط شهر.",
+  "address": "تهران، خیابان ولیعصر، بالاتر از پارک‌وی، پلاک ۱۲۴",
+  "phone": "+982188776655",
+  "phoneDisplay": "۰۲۱-۸۸۷۷۶۶۵۵",
+  "instagram": "bite.district",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Valiasr+Street+Tehran",
+  "hours": {
+    "open": "11:00",
+    "close": "23:00",
+    "display": "هر روز از ۱۱ صبح تا ۱۱ شب"
+  },
+  "promo": {
+    "enabled": true,
+    "kicker": "پیشنهاد ویژه هفته",
+    "text": "یه گاز دیگه، یه حال بهتر!",
+    "subtext": "هر روز از ساعت ۴ تا ۷ عصر، روی همه‌ی برگرها ۱۵٪ تخفیف بگیر؛ حضوری یا تلفنی.",
+    "cta": "سفارش تلفنی"
+  },
+  "statusOpen": "همین حالا بازیم",
+  "statusClosed": "الان بستیم"
+}
