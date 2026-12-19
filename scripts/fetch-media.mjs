@@ -101,11 +101,13 @@ function wikimediaUrl(url, width) {
 
 const manifestPath = path.join(seedDir, 'manifest.json')
 const sourcesPath = path.join(seedDir, 'sources.json')
-for (const p of [manifestPath, sourcesPath]) {
-  if (!fs.existsSync(p)) {
-    console.error(`[media] missing required file: ${path.relative(root, p)}`)
-    process.exit(1)
-  }
+if (!fs.existsSync(manifestPath)) {
+  console.log('[media] no seed manifest found; skipping optional remote media downloads')
+  process.exit(0)
+}
+if (!fs.existsSync(sourcesPath)) {
+  console.error('[media] manifest exists but sources.json is missing')
+  process.exit(1)
 }
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
 const sources = JSON.parse(fs.readFileSync(sourcesPath, 'utf8'))
