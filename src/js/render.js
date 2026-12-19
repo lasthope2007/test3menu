@@ -100,6 +100,7 @@ export function renderHero(settings, products) {
           <div class="hero-frame">
             <img
               src="${asset('/images/hero-burger.webp')}"
+              onerror="this.onerror=null;this.src='${asset('/images/image-unavailable.svg')}'"
               alt="برگر پریمیوم بایت دیستریکت با پنیر و سبزیجات تازه"
               width="1600"
               height="1200"
@@ -158,6 +159,7 @@ function mediaBlock(p) {
     <div class="imgwrap">
       <img
         src="${asset(p.image)}"
+        onerror="this.onerror=null;this.src='${asset('/images/image-unavailable.svg')}'"
         alt="${esc(p.name)} - ${esc(String(p.description || '').slice(0, 60))}"
         width="800"
         height="600"
